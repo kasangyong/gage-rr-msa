@@ -64,7 +64,7 @@
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -e ".[dev]"     # macOS/Linux: .venv/bin/python
-python scripts/fetch_data.py        # NIST 파일 3개를 받고 md5 확인
+python scripts/fetch_data.py        # 원자료 md5 확인 (없는 파일만 다시 받음)
 python scripts/run_measure_nist.py
 python scripts/run_crossed_plos.py
 python scripts/run_improve.py
@@ -91,7 +91,7 @@ reports/        그림과 표
 
 ## 데이터 출처와 이용 조건
 
-- **NIST/SEMATECH e-Handbook of Statistical Methods**, Section 2.6.1 "Gauge study of resistivity probes", 2.6.2 "Check standard for resistivity measurements". https://www.itl.nist.gov/div898/handbook/ 원자료 제공 Carroll Croarkin. 이용 조건을 확인하기 전이라 원자료는 저장소에 넣지 않았습니다. `scripts/fetch_data.py`로 받습니다
+- **NIST/SEMATECH e-Handbook of Statistical Methods**, Section 2.6.1 "Gauge study of resistivity probes", 2.6.2 "Check standard for resistivity measurements". https://www.itl.nist.gov/div898/handbook/ 원자료 제공 Carroll Croarkin (NIST). NIST 직원의 데이터는 미국 내 저작권 보호 대상이 아니어서(17 U.S.C. §105), 원본 그대로 `data/raw/`에 넣었습니다. 이용 조건과 확인하지 못한 부분은 [data/raw/NOTICE.md](data/raw/NOTICE.md)에 있습니다
 - **Cleary CJ, Nabavizadeh O, Young KL, Herda AA (2022).** Skeletal muscle analysis of panoramic ultrasound is reliable across multiple raters. *PLOS ONE* 17(5): e0267641. https://doi.org/10.1371/journal.pone.0267641 S2 File. CC BY 4.0. `data/raw/`에 원본 그대로 넣었습니다
 
 ## 한계
