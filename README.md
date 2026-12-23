@@ -34,10 +34,28 @@
 - 에코 강도는 양호하고, VL·RF 근두께·단면적은 조건부입니다. FDI는 영상 간 차이가 작고 평가자 간 차이가 커서 구별 능력이 없습니다(ndc 1~3)
 - 9개 연구 모두 평가자 × 영상 교호작용이 유의합니다. 교호작용을 따로 잡지 못하는 X̄-R 방식은 9개 모두 측정 변동을 더 작게 계산합니다
 - 같은 측정 횟수라면 "한 사람이 3번"보다 "세 사람이 1번씩" 재서 평균하는 편이 낫습니다
-- 논문은 ICC가 0.98 이상이라 신뢰할 수 있다고 결론지었습니다. 그런데 ICC(2,k)는 평가자 3명 평균값의 신뢰도입니다. 한 사람이 한 번 잰 값으로 보면 VL·RF 근두께도 조건부 수준입니다
+- 논문은 ICC가 대부분 0.98 이상이라 신뢰할 수 있다고 결론지었습니다. 그런데 ICC(2,k)는 평가자 3명 평균값의 신뢰도입니다. 한 사람이 한 번 잰 값으로 보면 VL·RF 근두께도 조건부 수준입니다
 
 ![NIST 측정 변동 구성](reports/figures/nist_components.png)
 ![초음파 9개 연구](reports/figures/plos_summary.png)
+
+## 대시보드
+
+Streamlit 대시보드에서 같은 계산을 조건을 바꿔 가며 볼 수 있습니다.
+
+| 페이지 | 내용 |
+|---|---|
+| 개요 | 두 데이터의 판정 요약, 측정 변동이 반복성과 재현성 중 어디서 오는지 |
+| NIST 내포 설계 | 반복 횟수·가정 규격을 바꾸면 측정 SD, %Study Var, %Tolerance, ndc가 다시 계산됨. 변동 분해, 프로브 편향·반복성, 확인 표준 관리도, 불확도 예산 |
+| 교차 Gage R&R | 9개 연구 중 선택. Minitab 보고서 순서(판정 → 변동 성분 → 6종 그래프 → ANOVA 표), 교호작용 기준 α, 공차, 평균 방식 시뮬레이션, ANOVA 대 X̄-R |
+| 내 데이터 분석 | 부품·평가자·측정값 CSV를 올리면 같은 보고서 |
+| 계수형 일치도 | 검사원 내·간·기준 대비 일치율과 Fleiss kappa. 업로드가 없으면 가상 예시 데이터(화면에 표시) |
+| 계산 검증 | 공개값 대조 결과와 맞추지 못한 항목 |
+
+```bash
+.venv/Scripts/python -m pip install -e ".[app]"
+streamlit run app/dashboard.py
+```
 
 ## 검증
 
@@ -81,7 +99,8 @@ src/msa/
   constants.py  d2, d3, d2*, AIAG K1·K2·K3
   attribute.py  Fleiss·Cohen kappa, 계수형 일치도 표
   spc.py        확인 표준 관리도
-  plotting.py   그림 스타일
+  charts.py     Plotly 그래프 (대시보드와 보고서 PNG 공용)
+app/            Streamlit 대시보드
 scripts/        분석 실행
 tests/          공개값 대조 테스트
 docs/design/    사전 등록한 설계 문서

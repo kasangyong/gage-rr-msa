@@ -8,11 +8,10 @@ from __future__ import annotations
 
 import json
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from msa import io, nested, plotting, spc
+from msa import charts, io, nested, spc
 
 PROBE = 2362
 TABLES = io.ROOT / "reports" / "tables"
@@ -50,85 +49,46 @@ def level1_investigation(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def fig_components(comp: nested.Components, gs: nested.GageSummary) -> None:
-    fig, ax = plt.subplots(figsize=(7.2, 3.4))
-    names = ["반복성 / 6\n(6회 평균)", "일간", "회차 간", "측정 전체\n(보고값)", "웨이퍼 간\n(부품)"]
-    vals = [comp.s1 / np.sqrt(6), comp.s_days, comp.s_runs, comp.reported, gs.sd_part]
-    colors = [plotting.SERIES[0]] * 3 + [plotting.TEXT] + [plotting.NEUTRAL]
-    bars = ax.bar(names, vals, color=colors, width=0.6)
-    ax.set_yscale("log")
-    ax.set_ylabel("표준편차 (Ω·cm, 로그 축)")
-    for b, v in zip(bars, vals, strict=True):
-        ax.text(b.get_x() + b.get_width() / 2, v * 1.15, f"{v:.4f}", ha="center", va="bottom", fontsize=9)
-    ax.set_ylim(0.005, 10)
-    ax.set_yticks([0.01, 0.1, 1, 10], ["0.01", "0.1", "1", "10"])
-    ax.minorticks_off()
-    plotting.headline(fig, "측정 변동의 구성 (프로브 2362)",
-                      "보고값 = 하루 6회 측정 평균. 반복성은 6으로 나눈 몫만 보고값에 남는다",
-                      f"보고값의 측정 SD {comp.reported:.4f}는 웨이퍼 간 SD {gs.sd_part:.2f}의 "
-                      f"{100 * comp.reported / gs.sd_part:.1f}% 수준이다")
-    plotting.source(fig, plotting.SOURCE_NIST)
-    plotting.save(fig, FIGS / "nist_components.png")
+    charts.export(
+        charts.sd_ladder_chart(comp, gs.sd_part), FIGS / "nist_components.png",
+        "측정 변동의 구성 (프로브 2362)",
+        f"보고값의 측정 SD {comp.reported:.4f}는 웨이퍼 간 SD {gs.sd_part:.2f}의 "
+        f"{100 * comp.reported / gs.sd_part:.1f}% 수준이다",
+        "보고값 = 하루 6회 측정 평균. 반복성은 6으로 나눈 몫만 보고값에 남는다. 가로축은 로그 눈금",
+        charts.SOURCE_NIST,
+    )
 
 
 def fig_bias(bias: pd.DataFrame) -> None:
-    fig, ax = plt.subplots(figsize=(7.2, 3.4))
-    probes = [1, 281, 283, 2062, 2362]
-    for j, (col, label) in enumerate([("d1", "회차 1 (3월)"), ("d2", "회차 2 (4월)")]):
-        for i, p in enumerate(probes):
-            y = bias.loc[bias["probe"] == p, col].to_numpy()
-            x = np.full(len(y), i + (j - 0.5) * 0.22)
-            ax.scatter(x, y, s=22, color=plotting.SERIES[j], label=label if i == 0 else None, zorder=3)
-    ax.axhline(0, color=plotting.AXIS, lw=1)
-    ax.set_xticks(range(len(probes)), [str(p) for p in probes])
-    ax.set_xlabel("프로브")
-    ax.set_ylabel("웨이퍼 평균과의 차이 (Ω·cm)")
-    ax.legend(loc="upper left", ncols=2)
-    plotting.headline(fig, "프로브별 편향", "점 하나 = 웨이퍼 1개 × 회차 1개. 0은 다섯 프로브 평균",
-                      "프로브 2362만 10개 값이 모두 0보다 작다(낮게 편향). 회차 2에서 더 크다")
-    plotting.source(fig, plotting.SOURCE_NIST)
-    plotting.save(fig, FIGS / "nist_probe_bias.png")
+    charts.export(
+        charts.probe_bias_chart(bias), FIGS / "nist_probe_bias.png", "프로브별 편향",
+        "프로브 2362만 10개 값이 모두 0보다 작다(낮게 편향). 회차 2에서 더 크다",
+        "점 하나 = 웨이퍼 1개 × 회차 1개. 0은 다섯 프로브 평균. 검은 막대 = 평균 ± 2 표준오차",
+        charts.SOURCE_NIST,
+    )
 
 
 def fig_repeatability(rep: pd.DataFrame) -> None:
-    fig, ax = plt.subplots(figsize=(7.2, 3.4))
-    x = np.arange(len(rep))
-    ax.bar(x - 0.18, rep["run1"], width=0.34, color=plotting.SERIES[0], label="회차 1")
-    ax.bar(x + 0.18, rep["run2"], width=0.34, color=plotting.SERIES[1], label="회차 2")
-    ax.set_xticks(x, [str(p) for p in rep["probe"]])
-    ax.set_xlabel("프로브")
-    ax.set_ylabel("반복성 SD (Ω·cm)")
-    ax.legend(loc="upper left", ncols=2)
     best = rep.loc[rep["pooled"].idxmin()]
-    plotting.headline(fig, "프로브별 반복성", "각 막대 = 웨이퍼 5개 × 6일의 합동 SD (자유도 150)",
-                      f"프로브 {int(best['probe'])}의 반복성이 가장 작다(합동 {best['pooled']:.4f}). "
-                      "2062는 회차 2에서 크게 나빠진다")
-    plotting.source(fig, plotting.SOURCE_NIST)
-    plotting.save(fig, FIGS / "nist_probe_repeatability.png")
+    charts.export(
+        charts.probe_repeatability_chart(rep), FIGS / "nist_probe_repeatability.png", "프로브별 반복성",
+        f"프로브 {int(best['probe'])}의 반복성이 가장 작다(합동 {best['pooled']:.4f}). 2062는 회차 2에서 크게 나빠진다",
+        "점 = 회차별 합동 SD(웨이퍼 5개 × 6일, 자유도 150), 세로 막대 = 두 회차 합동",
+        charts.SOURCE_NIST,
+    )
 
 
 def fig_check_standard(chk: pd.DataFrame, c: spc.CheckStandardCharts) -> None:
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(7.2, 5.2), sharex=True)
-    x = np.arange(1, len(chk) + 1)
-    a1.plot(x, chk["value"], marker="o", ms=4, color=plotting.SERIES[0])
-    for y, ls in [(c.center, "-"), (c.ucl, "--"), (c.lcl, "--")]:
-        a1.axhline(y, color=plotting.NEUTRAL, ls=ls, lw=1)
-    a1.set_ylabel("확인 표준값 (Ω·cm)")
-    a1.set_title(f"위치: 중심 {c.center:.4f}, 한계 ± {c.k:g}·s2 (s2 = {c.s2:.4f})")
-    a2.plot(x, chk["sd"], marker="o", ms=4, color=plotting.SERIES[1])
-    a2.axhline(c.ucl_sd, color=plotting.NEUTRAL, ls="--", lw=1)
-    a2.set_ylabel("6회 측정 SD (Ω·cm)")
-    a2.set_xlabel("측정 순서 (25회)")
-    a2.set_title(f"정밀도: UCL = s1·√F = {c.ucl_sd:.4f} (s1 = {c.s1:.4f})")
-    plotting.headline(fig, "확인 표준 137 관리도 (프로브 2362)",
-                      "NIST 2.6.2절 방식. 25회 측정. 두 차트 모두 약 95% 한계라 25점 중 1~2점은 우연히 벗어날 수 있다",
-                      f"위치 {len(c.out_location)}점(둘 다 하한을 0.003 이내로), 정밀도 {len(c.out_precision)}점이 한계를 넘는다. "
-                      "추세·편향 신호는 없다(NIST도 관리 상태로 판정)")
-    plotting.source(fig, plotting.SOURCE_NIST)
-    plotting.save(fig, FIGS / "nist_check_standard.png")
+    charts.export(
+        charts.check_standard_chart(chk, c), FIGS / "nist_check_standard.png", "확인 표준 137 관리도 (프로브 2362)",
+        f"위치 {len(c.out_location)}점(둘 다 하한을 0.003 이내로), 정밀도 {len(c.out_precision)}점이 한계를 넘는다. "
+        "추세·편향 신호는 없다(NIST도 관리 상태로 판정)",
+        "NIST 2.6.2절 방식, 25회 측정. 두 차트 모두 약 95% 한계라 25점 중 1~2점은 우연히 벗어날 수 있다",
+        charts.SOURCE_NIST,
+    )
 
 
 def main() -> None:
-    plotting.setup()
     TABLES.mkdir(parents=True, exist_ok=True)
     df = io.load_nist_gauge()
     bias_pub = io.load_nist_bias()

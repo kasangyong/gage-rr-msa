@@ -9,12 +9,14 @@ dependencies = [
     "numpy>=2.0",
     "scipy>=1.13",
     "statsmodels>=0.14",
-    "matplotlib>=3.9",
+    "plotly>=5.24,<6",
+    "kaleido==0.2.1",
     "openpyxl>=3.1",
 ]
 
 [project.optional-dependencies]
 dev = ["ruff", "pytest", "mypy", "pandas-stubs"]
+app = ["streamlit>=1.69"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -32,10 +34,13 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.ruff.lint.per-file-ignores]
 "scripts/*" = ["E501"]
+"app/*" = ["E501"]
 
 [tool.mypy]
 python_version = "3.11"
-files = ["src"]
+files = ["src", "app"]
+mypy_path = "src:app"
+explicit_package_bases = true
 ignore_missing_imports = true
 warn_unused_ignores = true
 

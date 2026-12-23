@@ -136,3 +136,9 @@ def load_plos_ultrasound(raw_dir: Path = RAW) -> pd.DataFrame:
     long["muscle"] = image.str.extract(r"^([A-Z]+)", expand=False)
     long["image"] = image
     return long[["muscle", "image", "rater", "trial", "measure", "value"]]
+
+
+def plos_study(df: pd.DataFrame, muscle: str, measure: str) -> pd.DataFrame:
+    """One crossed study (parts = images, operators = raters) in the columns the Gage R&R functions expect."""
+    s = df[(df["muscle"] == muscle) & (df["measure"] == measure)]
+    return s.rename(columns={"image": "part", "rater": "operator"})[["part", "operator", "trial", "value"]]

@@ -16,11 +16,10 @@ from __future__ import annotations
 
 import json
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from msa import crossed, io, nested, plotting
+from msa import charts, crossed, io, nested
 
 TABLES = io.ROOT / "reports" / "tables"
 FIGS = io.ROOT / "reports" / "figures"
@@ -43,26 +42,17 @@ def nist_repeats(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, float]]:
                                 "s_runs": comp.s_runs}
 
 
-def fig_repeats(t: pd.DataFrame, floor: float) -> None:
-    fig, ax = plt.subplots(figsize=(7.2, 3.4))
-    ax.plot(t["n"], t["sd_reported"], marker="o", ms=4, color=plotting.SERIES[0])
-    ax.axhline(floor, color=plotting.NEUTRAL, ls="--", lw=1)
-    ax.text(12, floor * 1.02, f"일간+회차 바닥 {floor:.4f}", ha="right", va="bottom", fontsize=9,
-            color=plotting.TEXT_2)
+def fig_repeats(t: pd.DataFrame, info: dict[str, float]) -> None:
     sd6 = float(t.loc[t["n"] == 6, "sd_reported"].iloc[0])
     sd12 = float(t.loc[t["n"] == 12, "sd_reported"].iloc[0])
-    ax.annotate("현행 n = 6", (6, sd6), (7.2, sd6 + 0.012), arrowprops={"arrowstyle": "-", "color": plotting.NEUTRAL},
-                fontsize=9)
-    ax.set_xticks(range(1, 13))
-    ax.set_xlabel("하루 반복 측정 횟수 n")
-    ax.set_ylabel("보고값 SD (Ω·cm)")
-    ax.set_ylim(0, None)
-    plotting.headline(fig, "반복 횟수를 늘리면 얼마나 좋아지나 (프로브 2362)",
-                      "보고값 SD = √(s1²/n + s_days² + s_runs²). 측정 성분은 Measure 단계 값",
-                      f"n을 6에서 12로 두 배 늘려도 SD는 {sd6:.4f} → {sd12:.4f}"
-                      f" ({100 * (1 - sd12 / sd6):.0f}% 감소). 일간·회차 변동이 바닥을 만든다")
-    plotting.source(fig, plotting.SOURCE_NIST)
-    plotting.save(fig, FIGS / "improve_nist_repeats.png")
+    charts.export(
+        charts.repeats_chart(info["s1"], info["s_days"], info["s_runs"]), FIGS / "improve_nist_repeats.png",
+        "반복 횟수를 늘리면 얼마나 좋아지나 (프로브 2362)",
+        f"n을 6에서 12로 두 배 늘려도 SD는 {sd6:.4f} → {sd12:.4f}"
+        f" ({100 * (1 - sd12 / sd6):.0f}% 감소). 일간·회차 변동이 바닥을 만든다",
+        "보고값 SD = √(s1²/n + s_days² + s_runs²). 측정 성분은 Measure 단계 값",
+        charts.SOURCE_NIST,
+    )
 
 
 def plos_protocols(df: pd.DataFrame, exclude_rater: int | None = None) -> pd.DataFrame:
@@ -94,38 +84,21 @@ def plos_protocols(df: pd.DataFrame, exclude_rater: int | None = None) -> pd.Dat
 
 
 def fig_protocols(t: pd.DataFrame) -> None:
-    fig, ax = plt.subplots(figsize=(8.0, 4.2))
-    studies = t[["muscle", "measure"]].drop_duplicates().to_numpy().tolist()
-    protos = t["protocol"].unique().tolist()
-    ko = {"single": "1회 측정", "1 rater, mean of 3 trials": "평가자 1명 × 3회 평균",
-          "mean of 3 raters x 1 trial": "평가자 3명 × 1회 평균"}
-    y = np.arange(len(studies))[::-1]
-    h = 0.26
-    for j, p in enumerate(protos):
-        vals = [float(t[(t["muscle"] == mu) & (t["measure"] == me) & (t["protocol"] == p)]["pct_study_var"].iloc[0])
-                for mu, me in studies]
-        ax.barh(y + (1 - j) * h, vals, height=h, color=plotting.SERIES[j], label=ko.get(p, p))
-    ax.set_yticks(y, [f"{mu} {MEASURE_KO[me]}" for mu, me in studies])
-    for xline in (10, 30):
-        ax.axvline(xline, color=plotting.NEUTRAL, ls="--", lw=1)
-    ax.grid(axis="y", visible=False)
-    ax.grid(axis="x", visible=True)
-    ax.set_xlabel("%Study Var")
-    ax.legend(loc="lower right")
-    plotting.headline(fig, "측정 절차를 바꾸면: 평균 방식별 %Study Var",
-                      "같은 분산 성분으로 계산한 기대값. 실제로 다시 측정한 결과가 아니다",
-                      "한 사람이 3번 재는 것보다 3명이 1번씩 재서 평균하는 편이 낫다. 재현성이 반복성보다 크기 때문")
-    plotting.source(fig, plotting.SOURCE_PLOS)
-    plotting.save(fig, FIGS / "improve_plos_protocols.png")
+    charts.export(
+        charts.protocols_chart(t), FIGS / "improve_plos_protocols.png",
+        "측정 절차를 바꾸면: 평균 방식별 %Study Var",
+        "9개 모두 3명이 1번씩 재서 평균하는 편이 한 사람이 3번 재는 것보다 낫다. 사람을 늘리면 재현성까지 줄기 때문",
+        "같은 분산 성분으로 계산한 기대값. 실제로 다시 측정한 결과가 아니다. 배경 구간 = 10%, 30% 기준",
+        charts.SOURCE_PLOS,
+    )
 
 
 def main() -> None:
-    plotting.setup()
     nist = io.load_nist_gauge()
     bias = io.load_nist_bias()
     rep, info = nist_repeats(nist)
     rep.to_csv(TABLES / "improve_nist_repeats.csv", index=False)
-    fig_repeats(rep, info["floor_days_runs"])
+    fig_repeats(rep, info)
 
     l2, l3 = nested.level2(nist, PROBE)["pooled"], nested.level3(nist, PROBE)
     b = nested.bias_summary(bias, PROBE)
