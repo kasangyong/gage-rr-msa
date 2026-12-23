@@ -1,6 +1,6 @@
 """Data loaders with checksum verification.
 
-NIST files (not committed; fetch with scripts/fetch_data.py):
+NIST files (committed unmodified with data/raw/NOTICE.md; scripts/fetch_data.py re-downloads if missing):
     MPC61.DAT   resistivity probe gauge study, 300 rows
     MPC61A.DAT  probe bias table (difference from wafer mean), 25 rows
     MPC62.DAT   check standard 137 with probe 2362, 25 rows

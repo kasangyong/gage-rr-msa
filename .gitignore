@@ -5,7 +5,3 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 *.egg-info/
-# NIST 원자료: 이용 조건 확인 전에는 커밋하지 않는다 (scripts/fetch_data.py로 받는다)
-data/raw/MPC61.DAT
-data/raw/MPC61A.DAT
-data/raw/MPC62.DAT

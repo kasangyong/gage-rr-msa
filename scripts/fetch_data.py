@@ -1,7 +1,6 @@
 """Download the raw data files into data/raw/ and verify their md5 checksums.
 
-NIST files are not committed (terms of reuse not yet confirmed). The PLOS file is committed (CC BY 4.0)
-and is downloaded only if missing.
+All files are committed; a file is downloaded only if it is missing. See data/raw/NOTICE.md for sources.
 
 Usage: python scripts/fetch_data.py
 """
