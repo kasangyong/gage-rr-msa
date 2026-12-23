@@ -1,0 +1,1244 @@
+{
+ "VL_thickness": {
+  "anova_full": [
+   {
+    "index": "Part",
+    "df": 14,
+    "ss": 13.79575,
+    "ms": 0.985411,
+    "F": 143.620055,
+    "p": 0.0
+   },
+   {
+    "index": "Operator",
+    "df": 2,
+    "ss": 0.009833,
+    "ms": 0.004916,
+    "F": 0.716531,
+    "p": 0.497183
+   },
+   {
+    "index": "Part * Operator",
+    "df": 28,
+    "ss": 0.192115,
+    "ms": 0.006861,
+    "F": 1.879809,
+    "p": 0.01352
+   },
+   {
+    "index": "Repeatability",
+    "df": 90,
+    "ss": 0.328497,
+    "ms": 0.00365,
+    "F": NaN,
+    "p": NaN
+   },
+   {
+    "index": "Total",
+    "df": 134,
+    "ss": 14.326194,
+    "ms": NaN,
+    "F": NaN,
+    "p": NaN
+   }
+  ],
+  "anova_reduced": null,
+  "varcomp": [
+   {
+    "index": "Total Gage R&R",
+    "varcomp": 0.00472039,
+    "pct_contribution": 4.16083316
+   },
+   {
+    "index": "Repeatability",
+    "varcomp": 0.00364996,
+    "pct_contribution": 3.21729739
+   },
+   {
+    "index": "Reproducibility",
+    "varcomp": 0.00107042,
+    "pct_contribution": 0.94353577
+   },
+   {
+    "index": "Operator",
+    "varcomp": 0.0,
+    "pct_contribution": 0.0
+   },
+   {
+    "index": "Operator*Part",
+    "varcomp": 0.00107042,
+    "pct_contribution": 0.94353577
+   },
+   {
+    "index": "Part-To-Part",
+    "varcomp": 0.10872772,
+    "pct_contribution": 95.83916684
+   },
+   {
+    "index": "Total Variation",
+    "varcomp": 0.11344811,
+    "pct_contribution": 100.0
+   }
+  ],
+  "evaluation": [
+   {
+    "index": "Total Gage R&R",
+    "sd": 0.068705,
+    "study_var": 0.41223,
+    "pct_study_var": 20.39812
+   },
+   {
+    "index": "Repeatability",
+    "sd": 0.060415,
+    "study_var": 0.36249,
+    "pct_study_var": 17.936826
+   },
+   {
+    "index": "Reproducibility",
+    "sd": 0.032717,
+    "study_var": 0.196304,
+    "pct_study_var": 9.713577
+   },
+   {
+    "index": "Operator",
+    "sd": 0.0,
+    "study_var": 0.0,
+    "pct_study_var": 0.0
+   },
+   {
+    "index": "Operator*Part",
+    "sd": 0.032717,
+    "study_var": 0.196304,
+    "pct_study_var": 9.713577
+   },
+   {
+    "index": "Part-To-Part",
+    "sd": 0.329739,
+    "study_var": 1.978433,
+    "pct_study_var": 97.89748
+   },
+   {
+    "index": "Total Variation",
+    "sd": 0.336821,
+    "study_var": 2.020924,
+    "pct_study_var": 100.0
+   }
+  ],
+  "xbar_r": {
+   "ev": 0.056075188127536736,
+   "av": 0.005334640276758655,
+   "grr": 0.056328368611393786,
+   "pv": 0.3942892295749942,
+   "tv": 0.3982924574596706,
+   "pct_grr": 14.142464301397762,
+   "ndc": 9.0,
+   "r_bar": 0.09491111111111113,
+   "x_diff": 0.018955555555555836,
+   "r_part": 1.4010000000000002
+  }
+ },
+ "VL_area": {
+  "anova_full": [
+   {
+    "index": "Part",
+    "df": 14,
+    "ss": 4082.177605,
+    "ms": 291.584115,
+    "F": 153.408728,
+    "p": 0.0
+   },
+   {
+    "index": "Operator",
+    "df": 2,
+    "ss": 23.615828,
+    "ms": 11.807914,
+    "F": 6.2124,
+    "p": 0.00585
+   },
+   {
+    "index": "Part * Operator",
+    "df": 28,
+    "ss": 53.219627,
+    "ms": 1.900701,
+    "F": 2.733943,
+    "p": 0.000177
+   },
+   {
+    "index": "Repeatability",
+    "df": 90,
+    "ss": 62.570109,
+    "ms": 0.695223,
+    "F": NaN,
+    "p": NaN
+   },
+   {
+    "index": "Total",
+    "df": 134,
+    "ss": 4221.583169,
+    "ms": NaN,
+    "F": NaN,
+    "p": NaN
+   }
+  ],
+  "anova_reduced": null,
+  "varcomp": [
+   {
+    "index": "Total Gage R&R",
+    "varcomp": 1.31720957,
+    "pct_contribution": 3.93146944
+   },
+   {
+    "index": "Repeatability",
+    "varcomp": 0.69522344,
+    "pct_contribution": 2.07503025
+   },
+   {
+    "index": "Reproducibility",
+    "varcomp": 0.62198613,
+    "pct_contribution": 1.85643919
+   },
+   {
+    "index": "Operator",
+    "varcomp": 0.22016029,
+    "pct_contribution": 0.65711143
+   },
+   {
+    "index": "Operator*Part",
+    "varcomp": 0.40182584,
+    "pct_contribution": 1.19932776
+   },
+   {
+    "index": "Part-To-Part",
+    "varcomp": 32.18704597,
+    "pct_contribution": 96.06853056
+   },
+   {
+    "index": "Total Variation",
+    "varcomp": 33.50425553,
+    "pct_contribution": 100.0
+   }
+  ],
+  "evaluation": [
+   {
+    "index": "Total Gage R&R",
+    "sd": 1.147698,
+    "study_var": 6.886185,
+    "pct_study_var": 19.827933
+   },
+   {
+    "index": "Repeatability",
+    "sd": 0.833801,
+    "study_var": 5.002804,
+    "pct_study_var": 14.404965
+   },
+   {
+    "index": "Reproducibility",
+    "sd": 0.788661,
+    "study_var": 4.731966,
+    "pct_study_var": 13.625121
+   },
+   {
+    "index": "Operator",
+    "sd": 0.469212,
+    "study_var": 2.815274,
+    "pct_study_var": 8.106241
+   },
+   {
+    "index": "Operator*Part",
+    "sd": 0.633897,
+    "study_var": 3.803384,
+    "pct_study_var": 10.951382
+   },
+   {
+    "index": "Part-To-Part",
+    "sd": 5.673363,
+    "study_var": 34.040177,
+    "pct_study_var": 98.014555
+   },
+   {
+    "index": "Total Variation",
+    "sd": 5.788286,
+    "study_var": 34.729716,
+    "pct_study_var": 100.0
+   }
+  ],
+  "xbar_r": {
+   "ev": 0.6616754035459271,
+   "av": 0.5250452202626765,
+   "grr": 0.84468149203019,
+   "pv": 6.178792723465956,
+   "tv": 6.236262209251163,
+   "pct_grr": 13.544675699766922,
+   "ndc": 10.0,
+   "r_bar": 1.1199311111111108,
+   "x_diff": 1.0212022222222217,
+   "r_part": 21.954666666666668
+  }
+ },
+ "VL_echo": {
+  "anova_full": [
+   {
+    "index": "Part",
+    "df": 14,
+    "ss": 40895.377191,
+    "ms": 2921.098371,
+    "F": 1110.135433,
+    "p": 0.0
+   },
+   {
+    "index": "Operator",
+    "df": 2,
+    "ss": 53.555766,
+    "ms": 26.777883,
+    "F": 10.176678,
+    "p": 0.000477
+   },
+   {
+    "index": "Part * Operator",
+    "df": 28,
+    "ss": 73.676375,
+    "ms": 2.631299,
+    "F": 2.514151,
+    "p": 0.00055
+   },
+   {
+    "index": "Repeatability",
+    "df": 90,
+    "ss": 94.193581,
+    "ms": 1.046595,
+    "F": NaN,
+    "p": NaN
+   },
+   {
+    "index": "Total",
+    "df": 134,
+    "ss": 41116.802913,
+    "ms": NaN,
+    "F": NaN,
+    "p": NaN
+   }
+  ],
+  "anova_reduced": null,
+  "varcomp": [
+   {
+    "index": "Total Gage R&R",
+    "varcomp": 2.11142069,
+    "pct_contribution": 0.64691
+   },
+   {
+    "index": "Repeatability",
+    "varcomp": 1.04659535,
+    "pct_contribution": 0.32066229
+   },
+   {
+    "index": "Reproducibility",
+    "varcomp": 1.06482534,
+    "pct_contribution": 0.32624771
+   },
+   {
+    "index": "Operator",
+    "varcomp": 0.53659076,
+    "pct_contribution": 0.16440396
+   },
+   {
+    "index": "Operator*Part",
+    "varcomp": 0.52823459,
+    "pct_contribution": 0.16184375
+   },
+   {
+    "index": "Part-To-Part",
+    "varcomp": 324.27411907,
+    "pct_contribution": 99.35309
+   },
+   {
+    "index": "Total Variation",
+    "varcomp": 326.38553976,
+    "pct_contribution": 100.0
+   }
+  ],
+  "evaluation": [
+   {
+    "index": "Total Gage R&R",
+    "sd": 1.453073,
+    "study_var": 8.718437,
+    "pct_study_var": 8.043072
+   },
+   {
+    "index": "Repeatability",
+    "sd": 1.023032,
+    "study_var": 6.138195,
+    "pct_study_var": 5.662705
+   },
+   {
+    "index": "Reproducibility",
+    "sd": 1.031904,
+    "study_var": 6.191422,
+    "pct_study_var": 5.71181
+   },
+   {
+    "index": "Operator",
+    "sd": 0.732524,
+    "study_var": 4.395141,
+    "pct_study_var": 4.054676
+   },
+   {
+    "index": "Operator*Part",
+    "sd": 0.726797,
+    "study_var": 4.360785,
+    "pct_study_var": 4.022981
+   },
+   {
+    "index": "Part-To-Part",
+    "sd": 18.007613,
+    "study_var": 108.045677,
+    "pct_study_var": 99.67602
+   },
+   {
+    "index": "Total Variation",
+    "sd": 18.066143,
+    "study_var": 108.396861,
+    "pct_study_var": 100.0
+   }
+  ],
+  "xbar_r": {
+   "ev": 0.7559056149039571,
+   "av": 0.791361311838845,
+   "grr": 1.0943701496836558,
+   "pv": 19.42470939680491,
+   "tv": 19.455512873600625,
+   "pct_grr": 5.624987409962434,
+   "ndc": 25.0,
+   "r_bar": 1.279422222222223,
+   "x_diff": 1.527977777777778,
+   "r_part": 69.02044444444444
+  }
+ },
+ "RF_thickness": {
+  "anova_full": [
+   {
+    "index": "Part",
+    "df": 14,
+    "ss": 25.730139,
+    "ms": 1.837867,
+    "F": 193.442411,
+    "p": 0.0
+   },
+   {
+    "index": "Operator",
+    "df": 2,
+    "ss": 0.217685,
+    "ms": 0.108842,
+    "F": 11.456077,
+    "p": 0.000232
+   },
+   {
+    "index": "Part * Operator",
+    "df": 28,
+    "ss": 0.266024,
+    "ms": 0.009501,
+    "F": 3.525962,
+    "p": 3e-06
+   },
+   {
+    "index": "Repeatability",
+    "df": 90,
+    "ss": 0.242509,
+    "ms": 0.002695,
+    "F": NaN,
+    "p": NaN
+   },
+   {
+    "index": "Total",
+    "df": 134,
+    "ss": 26.456356,
+    "ms": NaN,
+    "F": NaN,
+    "p": NaN
+   }
+  ],
+  "anova_reduced": null,
+  "varcomp": [
+   {
+    "index": "Total Gage R&R",
+    "varcomp": 0.0071709,
+    "pct_contribution": 3.40947557
+   },
+   {
+    "index": "Repeatability",
+    "varcomp": 0.00269454,
+    "pct_contribution": 1.28114592
+   },
+   {
+    "index": "Reproducibility",
+    "varcomp": 0.00447636,
+    "pct_contribution": 2.12832966
+   },
+   {
+    "index": "Operator",
+    "varcomp": 0.00220759,
+    "pct_contribution": 1.04962096
+   },
+   {
+    "index": "Operator*Part",
+    "varcomp": 0.00226877,
+    "pct_contribution": 1.0787087
+   },
+   {
+    "index": "Part-To-Part",
+    "varcomp": 0.2031518,
+    "pct_contribution": 96.59052443
+   },
+   {
+    "index": "Total Variation",
+    "varcomp": 0.2103227,
+    "pct_contribution": 100.0
+   }
+  ],
+  "evaluation": [
+   {
+    "index": "Total Gage R&R",
+    "sd": 0.084681,
+    "study_var": 0.508087,
+    "pct_study_var": 18.464765
+   },
+   {
+    "index": "Repeatability",
+    "sd": 0.051909,
+    "study_var": 0.311454,
+    "pct_study_var": 11.318772
+   },
+   {
+    "index": "Reproducibility",
+    "sd": 0.066906,
+    "study_var": 0.401434,
+    "pct_study_var": 14.588796
+   },
+   {
+    "index": "Operator",
+    "sd": 0.046985,
+    "study_var": 0.28191,
+    "pct_study_var": 10.245101
+   },
+   {
+    "index": "Operator*Part",
+    "sd": 0.047632,
+    "study_var": 0.28579,
+    "pct_study_var": 10.38609
+   },
+   {
+    "index": "Part-To-Part",
+    "sd": 0.450724,
+    "study_var": 2.704342,
+    "pct_study_var": 98.280478
+   },
+   {
+    "index": "Total Variation",
+    "sd": 0.45861,
+    "study_var": 2.751657,
+    "pct_study_var": 100.0
+   }
+  ],
+  "xbar_r": {
+   "ev": 0.04156732512568045,
+   "av": 0.0469660747849678,
+   "grr": 0.06271885441245889,
+   "pv": 0.4357851299355317,
+   "tv": 0.44027529361950285,
+   "pct_grr": 14.245372229917159,
+   "ndc": 9.0,
+   "r_bar": 0.07035555555555552,
+   "x_diff": 0.0905555555555555,
+   "r_part": 1.5484444444444447
+  }
+ },
+ "RF_area": {
+  "anova_full": [
+   {
+    "index": "Part",
+    "df": 14,
+    "ss": 1737.359253,
+    "ms": 124.097089,
+    "F": 440.999506,
+    "p": 0.0
+   },
+   {
+    "index": "Operator",
+    "df": 2,
+    "ss": 0.994026,
+    "ms": 0.497013,
+    "F": 1.766217,
+    "p": 0.189499
+   },
+   {
+    "index": "Part * Operator",
+    "df": 28,
+    "ss": 7.879189,
+    "ms": 0.2814,
+    "F": 3.009354,
+    "p": 4.3e-05
+   },
+   {
+    "index": "Repeatability",
+    "df": 90,
+    "ss": 8.415749,
+    "ms": 0.093508,
+    "F": NaN,
+    "p": NaN
+   },
+   {
+    "index": "Total",
+    "df": 134,
+    "ss": 1754.648216,
+    "ms": NaN,
+    "F": NaN,
+    "p": NaN
+   }
+  ],
+  "anova_reduced": null,
+  "varcomp": [
+   {
+    "index": "Total Gage R&R",
+    "varcomp": 0.16093015,
+    "pct_contribution": 1.15625453
+   },
+   {
+    "index": "Repeatability",
+    "varcomp": 0.09350832,
+    "pct_contribution": 0.67184063
+   },
+   {
+    "index": "Reproducibility",
+    "varcomp": 0.06742184,
+    "pct_contribution": 0.4844139
+   },
+   {
+    "index": "Operator",
+    "varcomp": 0.0047914,
+    "pct_contribution": 0.03442539
+   },
+   {
+    "index": "Operator*Part",
+    "varcomp": 0.06263043,
+    "pct_contribution": 0.44998851
+   },
+   {
+    "index": "Part-To-Part",
+    "varcomp": 13.75729888,
+    "pct_contribution": 98.84374547
+   },
+   {
+    "index": "Total Variation",
+    "varcomp": 13.91822903,
+    "pct_contribution": 100.0
+   }
+  ],
+  "evaluation": [
+   {
+    "index": "Total Gage R&R",
+    "sd": 0.401161,
+    "study_var": 2.406966,
+    "pct_study_var": 10.752928
+   },
+   {
+    "index": "Repeatability",
+    "sd": 0.305791,
+    "study_var": 1.834748,
+    "pct_study_var": 8.196589
+   },
+   {
+    "index": "Reproducibility",
+    "sd": 0.259657,
+    "study_var": 1.557943,
+    "pct_study_var": 6.959985
+   },
+   {
+    "index": "Operator",
+    "sd": 0.06922,
+    "study_var": 0.41532,
+    "pct_study_var": 1.855408
+   },
+   {
+    "index": "Operator*Part",
+    "sd": 0.250261,
+    "study_var": 1.501564,
+    "pct_study_var": 6.708118
+   },
+   {
+    "index": "Part-To-Part",
+    "sd": 3.709083,
+    "study_var": 22.2545,
+    "pct_study_var": 99.420192
+   },
+   {
+    "index": "Total Variation",
+    "sd": 3.730714,
+    "study_var": 22.384286,
+    "pct_study_var": 100.0
+   }
+  ],
+  "xbar_r": {
+   "ev": 0.20579764723547186,
+   "av": 0.09558170779310579,
+   "grr": 0.2269108513762671,
+   "pv": 3.4806210862323645,
+   "tv": 3.4880097018783744,
+   "pct_grr": 6.505453561498706,
+   "ndc": 21.0,
+   "r_bar": 0.34832666666666684,
+   "x_diff": 0.1918888888888901,
+   "r_part": 12.367444444444448
+  }
+ },
+ "RF_echo": {
+  "anova_full": [
+   {
+    "index": "Part",
+    "df": 14,
+    "ss": 58235.569503,
+    "ms": 4159.683536,
+    "F": 2880.641827,
+    "p": 0.0
+   },
+   {
+    "index": "Operator",
+    "df": 2,
+    "ss": 44.503654,
+    "ms": 22.251827,
+    "F": 15.409716,
+    "p": 3.1e-05
+   },
+   {
+    "index": "Part * Operator",
+    "df": 28,
+    "ss": 40.432357,
+    "ms": 1.444013,
+    "F": 8.610382,
+    "p": 0.0
+   },
+   {
+    "index": "Repeatability",
+    "df": 90,
+    "ss": 15.093541,
+    "ms": 0.167706,
+    "F": NaN,
+    "p": NaN
+   },
+   {
+    "index": "Total",
+    "df": 134,
+    "ss": 58335.599055,
+    "ms": NaN,
+    "F": NaN,
+    "p": NaN
+   }
+  ],
+  "anova_reduced": null,
+  "varcomp": [
+   {
+    "index": "Total Gage R&R",
+    "varcomp": 1.05553746,
+    "pct_contribution": 0.22793741
+   },
+   {
+    "index": "Repeatability",
+    "varcomp": 0.16770601,
+    "pct_contribution": 0.03621517
+   },
+   {
+    "index": "Reproducibility",
+    "varcomp": 0.88783145,
+    "pct_contribution": 0.19172224
+   },
+   {
+    "index": "Operator",
+    "varcomp": 0.46239587,
+    "pct_contribution": 0.0998518
+   },
+   {
+    "index": "Operator*Part",
+    "varcomp": 0.42543558,
+    "pct_contribution": 0.09187043
+   },
+   {
+    "index": "Part-To-Part",
+    "varcomp": 462.02661369,
+    "pct_contribution": 99.77206259
+   },
+   {
+    "index": "Total Variation",
+    "varcomp": 463.08215115,
+    "pct_contribution": 100.0
+   }
+  ],
+  "evaluation": [
+   {
+    "index": "Total Gage R&R",
+    "sd": 1.027394,
+    "study_var": 6.164361,
+    "pct_study_var": 4.774279
+   },
+   {
+    "index": "Repeatability",
+    "sd": 0.409519,
+    "study_var": 2.457115,
+    "pct_study_var": 1.903028
+   },
+   {
+    "index": "Reproducibility",
+    "sd": 0.942248,
+    "study_var": 5.653489,
+    "pct_study_var": 4.37861
+   },
+   {
+    "index": "Operator",
+    "sd": 0.679997,
+    "study_var": 4.079982,
+    "pct_study_var": 3.159934
+   },
+   {
+    "index": "Operator*Part",
+    "sd": 0.652254,
+    "study_var": 3.913525,
+    "pct_study_var": 3.031014
+   },
+   {
+    "index": "Part-To-Part",
+    "sd": 21.494804,
+    "study_var": 128.968826,
+    "pct_study_var": 99.885966
+   },
+   {
+    "index": "Total Variation",
+    "sd": 21.519344,
+    "study_var": 129.116062,
+    "pct_study_var": 100.0
+   }
+  ],
+  "xbar_r": {
+   "ev": 0.390530665149514,
+   "av": 0.6795786712471894,
+   "grr": 0.7837993179610565,
+   "pv": 20.590472143934406,
+   "tv": 20.605384841855656,
+   "pct_grr": 3.8038567295716184,
+   "ndc": 37.0,
+   "r_bar": 0.6609999999999978,
+   "x_diff": 1.3038000000000096,
+   "r_part": 73.16266666666667
+  }
+ },
+ "FDI_thickness": {
+  "anova_full": [
+   {
+    "index": "Part",
+    "df": 11,
+    "ss": 0.674939,
+    "ms": 0.061358,
+    "F": 3.63755,
+    "p": 0.004804
+   },
+   {
+    "index": "Operator",
+    "df": 2,
+    "ss": 0.122606,
+    "ms": 0.061303,
+    "F": 3.634294,
+    "p": 0.043274
+   },
+   {
+    "index": "Part * Operator",
+    "df": 22,
+    "ss": 0.371095,
+    "ms": 0.016868,
+    "F": 18.19956,
+    "p": 0.0
+   },
+   {
+    "index": "Repeatability",
+    "df": 72,
+    "ss": 0.066732,
+    "ms": 0.000927,
+    "F": NaN,
+    "p": NaN
+   },
+   {
+    "index": "Total",
+    "df": 107,
+    "ss": 1.235372,
+    "ms": NaN,
+    "F": NaN,
+    "p": NaN
+   }
+  ],
+  "anova_reduced": null,
+  "varcomp": [
+   {
+    "index": "Total Gage R&R",
+    "varcomp": 0.00747485,
+    "pct_contribution": 60.1927388
+   },
+   {
+    "index": "Repeatability",
+    "varcomp": 0.00092683,
+    "pct_contribution": 7.4635107
+   },
+   {
+    "index": "Reproducibility",
+    "varcomp": 0.00654802,
+    "pct_contribution": 52.7292281
+   },
+   {
+    "index": "Operator",
+    "varcomp": 0.00123431,
+    "pct_contribution": 9.93952838
+   },
+   {
+    "index": "Operator*Part",
+    "varcomp": 0.00531371,
+    "pct_contribution": 42.78969972
+   },
+   {
+    "index": "Part-To-Part",
+    "varcomp": 0.00494334,
+    "pct_contribution": 39.8072612
+   },
+   {
+    "index": "Total Variation",
+    "varcomp": 0.0124182,
+    "pct_contribution": 100.0
+   }
+  ],
+  "evaluation": [
+   {
+    "index": "Total Gage R&R",
+    "sd": 0.086457,
+    "study_var": 0.518743,
+    "pct_study_var": 77.58398
+   },
+   {
+    "index": "Repeatability",
+    "sd": 0.030444,
+    "study_var": 0.182664,
+    "pct_study_var": 27.319427
+   },
+   {
+    "index": "Reproducibility",
+    "sd": 0.08092,
+    "study_var": 0.485519,
+    "pct_study_var": 72.614894
+   },
+   {
+    "index": "Operator",
+    "sd": 0.035133,
+    "study_var": 0.210796,
+    "pct_study_var": 31.527018
+   },
+   {
+    "index": "Operator*Part",
+    "sd": 0.072895,
+    "study_var": 0.437371,
+    "pct_study_var": 65.413836
+   },
+   {
+    "index": "Part-To-Part",
+    "sd": 0.070309,
+    "study_var": 0.421853,
+    "pct_study_var": 63.092996
+   },
+   {
+    "index": "Total Variation",
+    "sd": 0.111437,
+    "study_var": 0.668622,
+    "pct_study_var": 100.0
+   }
+  ],
+  "xbar_r": {
+   "ev": 0.027128390884692755,
+   "av": 0.03805220381577562,
+   "grr": 0.0467324277908821,
+   "pv": 0.10848575885155358,
+   "tv": 0.11812315471924818,
+   "pct_grr": 39.562461654494776,
+   "ndc": 3.0,
+   "r_bar": 0.04591666666666667,
+   "x_diff": 0.07325000000000004,
+   "r_part": 0.36344444444444446
+  }
+ },
+ "FDI_area": {
+  "anova_full": [
+   {
+    "index": "Part",
+    "df": 11,
+    "ss": 10.407124,
+    "ms": 0.946102,
+    "F": 6.331272,
+    "p": 0.000124
+   },
+   {
+    "index": "Operator",
+    "df": 2,
+    "ss": 0.296417,
+    "ms": 0.148209,
+    "F": 0.991806,
+    "p": 0.386891
+   },
+   {
+    "index": "Part * Operator",
+    "df": 22,
+    "ss": 3.28753,
+    "ms": 0.149433,
+    "F": 34.049866,
+    "p": 0.0
+   },
+   {
+    "index": "Repeatability",
+    "df": 72,
+    "ss": 0.315983,
+    "ms": 0.004389,
+    "F": NaN,
+    "p": NaN
+   },
+   {
+    "index": "Total",
+    "df": 107,
+    "ss": 14.307055,
+    "ms": NaN,
+    "F": NaN,
+    "p": NaN
+   }
+  ],
+  "anova_reduced": null,
+  "varcomp": [
+   {
+    "index": "Total Gage R&R",
+    "varcomp": 0.05273684,
+    "pct_contribution": 37.33433144
+   },
+   {
+    "index": "Repeatability",
+    "varcomp": 0.00438866,
+    "pct_contribution": 3.10689074
+   },
+   {
+    "index": "Reproducibility",
+    "varcomp": 0.04834818,
+    "pct_contribution": 34.2274407
+   },
+   {
+    "index": "Operator",
+    "varcomp": 0.0,
+    "pct_contribution": 0.0
+   },
+   {
+    "index": "Operator*Part",
+    "varcomp": 0.04834818,
+    "pct_contribution": 34.2274407
+   },
+   {
+    "index": "Part-To-Part",
+    "varcomp": 0.08851877,
+    "pct_contribution": 62.66566856
+   },
+   {
+    "index": "Total Variation",
+    "varcomp": 0.14125561,
+    "pct_contribution": 100.0
+   }
+  ],
+  "evaluation": [
+   {
+    "index": "Total Gage R&R",
+    "sd": 0.229645,
+    "study_var": 1.37787,
+    "pct_study_var": 61.101826
+   },
+   {
+    "index": "Repeatability",
+    "sd": 0.066247,
+    "study_var": 0.397482,
+    "pct_study_var": 17.626374
+   },
+   {
+    "index": "Reproducibility",
+    "sd": 0.219882,
+    "study_var": 1.319293,
+    "pct_study_var": 58.504223
+   },
+   {
+    "index": "Operator",
+    "sd": 0.0,
+    "study_var": 0.0,
+    "pct_study_var": 0.0
+   },
+   {
+    "index": "Operator*Part",
+    "sd": 0.219882,
+    "study_var": 1.319293,
+    "pct_study_var": 58.504223
+   },
+   {
+    "index": "Part-To-Part",
+    "sd": 0.297521,
+    "study_var": 1.785126,
+    "pct_study_var": 79.16165
+   },
+   {
+    "index": "Total Variation",
+    "sd": 0.37584,
+    "study_var": 2.255039,
+    "pct_study_var": 100.0
+   }
+  ],
+  "xbar_r": {
+   "ev": 0.03631889233383248,
+   "av": 0.061330608517977135,
+   "grr": 0.0712776646751413,
+   "pv": 0.34764528409721324,
+   "tv": 0.35487709004185375,
+   "pct_grr": 20.08516939392591,
+   "ndc": 6.0,
+   "r_bar": 0.06147222222222225,
+   "x_diff": 0.1178055555555555,
+   "r_part": 1.1646666666666665
+  }
+ },
+ "FDI_echo": {
+  "anova_full": [
+   {
+    "index": "Part",
+    "df": 11,
+    "ss": 2440.262167,
+    "ms": 221.842015,
+    "F": 24.112963,
+    "p": 0.0
+   },
+   {
+    "index": "Operator",
+    "df": 2,
+    "ss": 11.406581,
+    "ms": 5.703291,
+    "F": 0.619915,
+    "p": 0.547126
+   },
+   {
+    "index": "Part * Operator",
+    "df": 22,
+    "ss": 202.402517,
+    "ms": 9.200114,
+    "F": 16.055094,
+    "p": 0.0
+   },
+   {
+    "index": "Repeatability",
+    "df": 72,
+    "ss": 41.258446,
+    "ms": 0.573034,
+    "F": NaN,
+    "p": NaN
+   },
+   {
+    "index": "Total",
+    "df": 107,
+    "ss": 2695.329712,
+    "ms": NaN,
+    "F": NaN,
+    "p": NaN
+   }
+  ],
+  "anova_reduced": null,
+  "varcomp": [
+   {
+    "index": "Total Gage R&R",
+    "varcomp": 3.44872746,
+    "pct_contribution": 12.73739744
+   },
+   {
+    "index": "Repeatability",
+    "varcomp": 0.57303397,
+    "pct_contribution": 2.11642165
+   },
+   {
+    "index": "Reproducibility",
+    "varcomp": 2.87569349,
+    "pct_contribution": 10.62097579
+   },
+   {
+    "index": "Operator",
+    "varcomp": 0.0,
+    "pct_contribution": 0.0
+   },
+   {
+    "index": "Operator*Part",
+    "varcomp": 2.87569349,
+    "pct_contribution": 10.62097579
+   },
+   {
+    "index": "Part-To-Part",
+    "varcomp": 23.62687786,
+    "pct_contribution": 87.26260256
+   },
+   {
+    "index": "Total Variation",
+    "varcomp": 27.07560532,
+    "pct_contribution": 100.0
+   }
+  ],
+  "evaluation": [
+   {
+    "index": "Total Gage R&R",
+    "sd": 1.857075,
+    "study_var": 11.14245,
+    "pct_study_var": 35.689491
+   },
+   {
+    "index": "Repeatability",
+    "sd": 0.75699,
+    "study_var": 4.54194,
+    "pct_study_var": 14.547926
+   },
+   {
+    "index": "Reproducibility",
+    "sd": 1.695787,
+    "study_var": 10.174722,
+    "pct_study_var": 32.589839
+   },
+   {
+    "index": "Operator",
+    "sd": 0.0,
+    "study_var": 0.0,
+    "pct_study_var": 0.0
+   },
+   {
+    "index": "Operator*Part",
+    "sd": 1.695787,
+    "study_var": 10.174722,
+    "pct_study_var": 32.589839
+   },
+   {
+    "index": "Part-To-Part",
+    "sd": 4.860749,
+    "study_var": 29.164492,
+    "pct_study_var": 93.414454
+   },
+   {
+    "index": "Total Variation",
+    "sd": 5.203422,
+    "study_var": 31.220535,
+    "pct_study_var": 100.0
+   }
+  ],
+  "xbar_r": {
+   "ev": 0.5419605881338232,
+   "av": 0.3812622439660884,
+   "grr": 0.6626327623687321,
+   "pv": 4.965072468087123,
+   "tv": 5.00909440828591,
+   "pct_grr": 13.228594000397011,
+   "ndc": 10.0,
+   "r_bar": 0.9173055555555565,
+   "x_diff": 0.7489722222222213,
+   "r_part": 16.63377777777778
+  }
+ }
+}
