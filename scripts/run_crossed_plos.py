@@ -90,7 +90,7 @@ def fig_six_pack(s: pd.DataFrame, g: crossed.GageRR, title: str, unit: str, path
         f"(반복성 {ev.loc['Repeatability', 'pct_study_var']:.1f}%, "
         f"재현성 {ev.loc['Reproducibility', 'pct_study_var']:.1f}%), ndc {g.ndc}",
         f"ANOVA 방식, 교호작용 p = {p_int:.3f} ({'제거' if g.interaction_removed else '유지'}, 기준 α = {g.alpha_remove}). "
-        "회색 막대: 연한색 %기여, 진한색 %Study Var",
+        "변동 성분 막대: 파랑 %기여, 빨강 %Study Var",
         charts.SOURCE_PLOS, width=1200,
     )
 

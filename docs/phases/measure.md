@@ -1,7 +1,7 @@
 # Measure
 
 재현: `python scripts/fetch_data.py` → `python scripts/run_measure_nist.py`, `python scripts/run_crossed_plos.py`.
-결과 표: `reports/tables/nist_*`, `reports/tables/plos_*`. 계산이 공개값과 맞는지는 `pytest`(58개)로 확인한다.
+결과 표: `reports/tables/nist_*`, `reports/tables/plos_*`. 계산이 공개값과 맞는지는 `pytest`(63개)로 확인한다.
 
 ---
 

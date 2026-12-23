@@ -49,8 +49,8 @@ Streamlit 대시보드(https://gage-rr-msa-ka.streamlit.app)에서 같은 계산
 |---|---|
 | 개요 | 두 데이터의 판정 요약, 측정 변동이 반복성과 재현성 중 어디서 오는지 |
 | NIST 내포 설계 | 반복 횟수·가정 규격을 바꾸면 측정 SD, %Study Var, %Tolerance, ndc가 다시 계산됨. 변동 분해, 프로브 편향·반복성, 확인 표준 관리도, 불확도 예산 |
-| 교차 Gage R&R | 9개 연구 중 선택. Minitab 보고서 순서(판정 → 변동 성분 → 6종 그래프 → ANOVA 표), 교호작용 기준 α, 공차, 평균 방식 시뮬레이션, ANOVA 대 X̄-R |
-| 내 데이터 분석 | 부품·평가자·측정값 CSV를 올리면 같은 보고서 |
+| 교차 Gage R&R | 9개 연구 중 선택. Minitab 보고서 순서(판정 → 변동 성분 → 6종 그래프 → 세션 표), 교호작용 기준 α, 공차, 평균 방식 시뮬레이션, ANOVA 대 X̄-R, PDF 보고서·Excel AIAG 양식 내려받기 |
+| 내 데이터 분석 | 부품·측정자·측정값 CSV를 올리면 같은 보고서와 같은 내려받기 |
 | 계수형 일치도 | 검사원 내·간·기준 대비 일치율과 Fleiss kappa. 업로드가 없으면 가상 예시 데이터(화면에 표시) |
 | 계산 검증 | 공개값 대조 결과와 맞추지 못한 항목 |
 
@@ -61,7 +61,7 @@ streamlit run app/dashboard.py
 
 ## 검증
 
-`pytest` 58개 테스트로 다음 값과 대조합니다.
+`pytest` 63개 테스트로 다음 값과 대조합니다.
 
 - NIST e-Handbook 2.6.1~2.6.3: level 2·3 합동 SD, 일간·회차 성분, 프로브 편향표, 불확도(u = 0.0388, ν = 42, U = 0.078), 확인 표준 관리도 한계
 - Minitab "Crossed Gage R&R Study" 예제: 분산 성분, %Study Var, %Tolerance, ndc
@@ -101,7 +101,8 @@ src/msa/
   constants.py  d2, d3, d2*, AIAG K1·K2·K3
   attribute.py  Fleiss·Cohen kappa, 계수형 일치도 표
   spc.py        확인 표준 관리도
-  charts.py     Plotly 그래프 (대시보드와 보고서 PNG 공용)
+  charts.py     Plotly 그래프 (대시보드와 보고서 PNG 공용, Minitab 관행)
+  report.py     PDF 보고서와 Excel AIAG 양식
 app/            Streamlit 대시보드
 scripts/        분석 실행
 tests/          공개값 대조 테스트
@@ -125,3 +126,5 @@ reports/        그림과 표
 ## 라이선스
 
 코드는 MIT. 데이터는 각 출처의 조건을 따릅니다.
+
+`assets/fonts/`의 Pretendard 글꼴(© 2021 Kil Hyung-jin)은 SIL Open Font License 1.1을 따르며 전문은 [assets/fonts/OFL.txt](assets/fonts/OFL.txt)에 있습니다. PDF 보고서와 서버의 그래프 이미지에 쓰려고 넣었습니다.
