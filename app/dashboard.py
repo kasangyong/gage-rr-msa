@@ -317,7 +317,7 @@ def crossed_report(s: pd.DataFrame, unit: str, title: str, key: str, gage_name: 
 # ============================================================================ pages
 def page_overview() -> None:
     ui.header("측정 시스템 분석 › 개요", "측정 시스템 분석 대시보드",
-              "측정값의 흔들림이 부품 사이의 실제 차이에 비해 얼마나 큰지 봅니다. 공개된 실측 데이터 두 개를 같은 코드로 "
+              "측정값의 변동이 부품 사이의 실제 차이에 비해 얼마나 큰지 봅니다. 공개된 실측 데이터 두 개를 같은 코드로 "
               "분석했고, 직접 올린 데이터도 같은 방식으로 계산합니다.")
     d = nist_data()
     comp, gs, unc = d.comp, d.gs, d.unc
