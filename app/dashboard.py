@@ -656,9 +656,11 @@ def page_attribute() -> None:
     ui.plot(charts.agreement_chart(t), "attr_chart")
     show = t.rename(columns={"appraiser": "검사원", "kind": "구분", "percent": "일치율 %", "lo": "CI 하한",
                              "hi": "CI 상한", "kappa": "kappa"})
-    show["판정"] = [f"{ui.VERDICT[kappa_level(v)]['icon']} {ui.VERDICT[kappa_level(v)]['label']}" for v in show["kappa"]]
-    st.dataframe(show.style.format({"일치율 %": "{:.1f}", "CI 하한": "{:.1f}", "CI 상한": "{:.1f}", "kappa": "{:.3f}"}),
-                 width="stretch", hide_index=True)
+    show["lv"] = [kappa_level(v) for v in show["kappa"]]
+    show["판정"] = [f"{ui.VERDICT[x]['icon']} {ui.VERDICT[x]['label']}" for x in show["lv"]]
+    show.index = [f"{a} · {k}" for a, k in zip(show.pop("검사원"), show.pop("구분"), strict=True)]
+    ui.session_table(show, "검사원별 일치성", {"일치율 %": "{:.1f}", "CI 하한": "{:.1f}", "CI 상한": "{:.1f}",
+                     "kappa": "{:.3f}"}, index_name="검사원 · 구분", level_col="lv")
     ui.note(f"자료: {src}. 판정 기준은 AIAG 관행(kappa 0.75 초과 양호).")
 
 

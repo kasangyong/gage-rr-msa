@@ -103,7 +103,7 @@ def style(fig: go.Figure, height: int = 340, legend: bool = False, margin: dict[
         legend=({"orientation": "v", "x": 1.02, "xanchor": "left", "y": 1, "yanchor": "top",
                  "bordercolor": FRAME, "borderwidth": 1, "font": {"size": 11}}
                 if legend_right else
-                {"orientation": "h", "yanchor": "bottom", "y": 1.0, "xanchor": "left", "x": 0,
+                {"orientation": "h", "yanchor": "bottom", "y": 1.015, "xanchor": "left", "x": 0,
                  "font": {"size": 11}, "bgcolor": "rgba(0,0,0,0)"}),
         hoverlabel={"bgcolor": "#ffffff", "bordercolor": FRAME, "font": {"family": FONT, "size": 12, "color": INK}},
         hovermode="closest",
@@ -399,7 +399,7 @@ def studies_bar(t: pd.DataFrame, value: str = "pct_sv_grr", height: int = 400) -
     t = t.iloc[::-1]
     top = max(100.0, float(t[value].max()) * 1.45)
     fig = go.Figure()
-    _zones_x(fig, top)
+    _zones_x(fig, top, labels=False)  # the bar text already names each verdict
     lv = [level(v) for v in t[value]]
     fig.add_trace(go.Bar(
         y=t["label"], x=t[value], orientation="h", marker={"color": [STATUS[x][0] for x in lv]}, width=0.6,
@@ -407,7 +407,7 @@ def studies_bar(t: pd.DataFrame, value: str = "pct_sv_grr", height: int = 400) -
               for v, x, n in zip(t[value], lv, t["ndc"], strict=True)],
         textposition="outside", textfont={"size": 12, "color": INK}, cliponaxis=False,
         hovertemplate="%{y}<br>% 연구 변동 <b>%{x:.1f}%</b><extra></extra>"))
-    style(fig, height=height, margin={"l": 104, "r": 16, "t": 30, "b": 50})
+    style(fig, height=height, margin={"l": 104, "r": 16, "t": 16, "b": 50})
     fig.update_xaxes(range=[0, top], title_text="% 연구 변동 (Gage R&R)", ticksuffix="%",
                      tickvals=[0, 10, 30, 50, 75, 100])
     fig.update_yaxes(ticks="")
@@ -497,7 +497,7 @@ def variance_share_chart(comp: nested.Components, repeats: int = 6, height: int 
             hovertemplate=f"{name}<br>분산 비중 <b>{pct:.1f}%</b> · SD {np.sqrt(v):.4f} Ω·cm<extra></extra>"))
     style(fig, height=height, legend=True, margin={"l": 8, "r": 8, "t": 34, "b": 30})
     fig.update_layout(barmode="stack", bargap=0.15, legend={"traceorder": "normal"})
-    fig.update_xaxes(range=[0, 100], ticksuffix="%", mirror=False, showline=False)
+    fig.update_xaxes(range=[0, 100], ticksuffix="%", mirror=False, showline=False, tickvals=[0, 20, 40, 60, 80, 100])
     fig.update_yaxes(visible=False)
     return fig
 
@@ -657,9 +657,9 @@ def agreement_chart(rows: pd.DataFrame, height: int = 300) -> go.Figure:
             customdata=d[["lo", "hi"]].to_numpy(),
             hovertemplate="%{x}<br><b>%{y:.1f}%</b> (95% CI %{customdata[0]:.1f}~%{customdata[1]:.1f})"
                           "<extra></extra>"), row=1, col=j)
-    style(fig, height=height, margin={"l": 62, "r": 20, "t": 40, "b": 50})
+    style(fig, height=height, margin={"l": 84, "r": 20, "t": 52, "b": 54})
     for ann in fig.layout.annotations[:len(kinds)]:
-        ann.update(font={"size": 13, "color": INK, "family": FONT})
+        ann.update(font={"size": 13, "color": INK, "family": FONT}, yshift=10)
     fig.update_yaxes(range=[0, 105], ticksuffix="%")
     fig.update_yaxes(title_text="일치율 (95% CI)", row=1, col=1)
     fig.update_xaxes(title_text="검사원")
