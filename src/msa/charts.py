@@ -37,7 +37,8 @@ BAR_CONTRIB, BAR_SV, BAR_TOL = "#4f7fc0", "#c0504d", "#8fb04a"
 GOOD, WARNING, CRITICAL = "#2e9e44", "#f2b705", "#d9342b"
 STATUS = {"good": (GOOD, "✓", "양호"), "marginal": (WARNING, "!", "조건부"), "bad": (CRITICAL, "✕", "부적합")}
 ZONE_FILL = {"good": "rgba(46,158,68,0.10)", "marginal": "rgba(242,183,5,0.13)", "bad": "rgba(217,52,43,0.09)"}
-FONT = "Pretendard, 'Pretendard Variable', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Segoe UI', sans-serif"
+FONT = ("Pretendard, 'Pretendard Variable', 'Malgun Gothic', 'Apple SD Gothic Neo', NanumGothic, 'Noto Sans CJK KR', "
+        "'Segoe UI', sans-serif")
 
 SOURCE_NIST = ('데이터: NIST/SEMATECH e-Handbook of Statistical Methods, 2.6.1 "Gauge study of resistivity probes" '
                "(MPC61.DAT, MPC62.DAT)")
@@ -55,14 +56,18 @@ FONT_DIR = Path(__file__).resolve().parents[2] / "assets" / "fonts"
 
 def install_fonts() -> None:
     """Make the bundled Pretendard visible to Kaleido's Chromium on Linux hosts (no Korean fonts there).
-    fontconfig scans ~/.local/share/fonts; on Windows/macOS this is a no-op and the font stack falls back."""
+    Copies to the two per-user folders fontconfig scans. Hosted deployments also install NanumGothic from
+    packages.txt, which the font stack falls back to. On Windows/macOS this is a no-op."""
     if os.name != "posix" or not FONT_DIR.exists():
         return
-    target = Path.home() / ".local" / "share" / "fonts"
-    target.mkdir(parents=True, exist_ok=True)
-    for f in FONT_DIR.glob("*.ttf"):
-        if not (target / f.name).exists():
-            shutil.copy(f, target / f.name)
+    for target in (Path.home() / ".fonts", Path.home() / ".local" / "share" / "fonts"):
+        try:
+            target.mkdir(parents=True, exist_ok=True)
+            for f in FONT_DIR.glob("*.ttf"):
+                if not (target / f.name).exists():
+                    shutil.copy(f, target / f.name)
+        except OSError:
+            continue
 
 
 def level(pct: float) -> str:

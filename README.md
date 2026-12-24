@@ -127,4 +127,4 @@ reports/        그림과 표
 
 코드는 MIT. 데이터는 각 출처의 조건을 따릅니다.
 
-`assets/fonts/`의 Pretendard 글꼴(© 2021 Kil Hyung-jin)은 SIL Open Font License 1.1을 따르며 전문은 [assets/fonts/OFL.txt](assets/fonts/OFL.txt)에 있습니다. PDF 보고서와 서버의 그래프 이미지에 쓰려고 넣었습니다.
+`assets/fonts/`의 Pretendard 글꼴(© 2021 Kil Hyung-jin)은 SIL Open Font License 1.1을 따르며 전문은 [assets/fonts/OFL.txt](assets/fonts/OFL.txt)에 있습니다. PDF 보고서와 서버의 그래프 이미지에 쓰려고 넣었습니다. 배포 서버에는 `packages.txt`로 나눔고딕(SIL OFL)도 설치해 그래프 이미지의 한글이 깨지지 않게 합니다.
